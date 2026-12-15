@@ -8,7 +8,7 @@
 | **Nome do app (UI / instalador)** | Cofre de Notas |
 | **Repositório GitHub** | [marcel-ceceu/cofre-notas](https://github.com/marcel-ceceu/cofre-notas) |
 | **Stack** | Tauri 2 + Vite + React 18 + Tailwind 4 |
-| **Versão atual** | **0.16.0** (tag `v0.16.0`) |
+| **Versão atual** | **0.17.0** (tag `v0.17.0`) |
 | **Auto-update** | GitHub Releases + `latest.json` + `UpdateBanner` |
 
 > O **nome da pasta local** segue a convenção `2606_*` do workspace. O **repo remoto** e o **identificador Tauri** (`com.marcel.cofre-notas`) mantêm-se `cofre-notas` para não quebrar releases nem updates já instalados.
@@ -16,6 +16,10 @@
 ---
 
 ## Entradas de histórico
+
+### 15/12/2026 — v0.17.0: Importar Claude Code
+
+Novo ícone "Claude Code" no rail: lê as sessões locais (`~\.claude\projects`), filtra por período (última alteração), grava só conversas válidas em `ClaudeCode\` com `origem: CLAUDECODE` e mostra log em tempo real (`claude_code.rs`, `claudeCodeImport.ts`, `runClaudeCodeImport.ts`, `ImportClaudeCodeModal.tsx`, `ImportLog.tsx`). Detalhe em `PASTAS-CONVERSAS.md`.
 
 ### 11/11/2026 — v0.16.0: base do cofre sai do D e vai para `C:\CofreNotasMsgm`
 
@@ -185,6 +189,7 @@ Validação:
 
 | Versão | Data (release) | Destaques |
 |--------|----------------|-----------|
+| **0.17.0** | 15/12/2026 | Importar Claude Code: sessões locais por período, só conversas válidas, notas em `ClaudeCode\` com `origem: CLAUDECODE`, log em tempo real |
 | **0.14.1** | 04/11/2026 | Correção: o app voltou a abrir (a janela oculta fazia o WebView2 falhar com 0x80070578); log ativo desde o início, também na release |
 | **0.14.0** | 19/10/2026 | Paridade PWA e app instalado, importação Claude com manifesto, script de transcrição da semana |
 | **0.13.0** | 05/10/2026 | Importar Claude no export novo (`conversations-000.zip`, partes -001…): leitura em fluxo (export de 711 MB), validação pelo diretório central, aviso de .zip corrompido, cortesias ~5× mais rápida; E2E Playwright |
