@@ -11,6 +11,9 @@ export const DEFAULT_IMPORT_OUT_DIR = "C:\\CofreNotasMsgm\\Cofre";
 /** Subpasta do cofre onde ficam as conversas do Cursor. */
 export const CURSOR_SUBDIR = "Cursor";
 
+/** Subpasta do cofre onde ficam as conversas do Claude Code. */
+export const CLAUDE_CODE_SUBDIR = "ClaudeCode";
+
 /** Subpasta do cofre onde ficam as conversas do ChatGPT (já limpas). */
 export const CHATGPT_SUBDIR = "ChatGPT";
 

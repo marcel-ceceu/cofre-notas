@@ -6,6 +6,7 @@ fn main() {
     tauri_build::Attributes::new().app_manifest(tauri_build::AppManifest::new().commands(&[
       "read_vault",
       "scan_cursor_transcripts",
+      "scan_claude_code_sessions",
       "abrir_chatgpt",
       "salvar_conversa_chatgpt",
       "listar_conversas_chatgpt",

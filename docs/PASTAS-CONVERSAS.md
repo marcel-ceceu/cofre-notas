@@ -154,6 +154,20 @@ Hoje o Cofre lê os transcripts direto da pasta local do Cursor e grava as notas
 do cofre. A pasta `3_Cursor` fica reservada para guardar uma cópia dos originais quando esse passo
 for feito.
 
+### Claude Code
+
+- **De onde lê:** direto de `%USERPROFILE%\.claude\projects\<projeto>\<sessionId>.jsonl` (não usa pasta
+  de originais). Subpastas (`subagents\`, `tool-results\`) e arquivos `orphaned` / `superseded` /
+  `agent-*` ficam de fora.
+- **Conversa válida:** pelo menos 1 pergunta real sua + 1 resposta em texto. Comando de barra, resultado
+  de ferramenta, aviso do sistema e raciocínio interno não contam. Sem isso a sessão aparece como
+  "vazia" e não é gravada.
+- **Período:** De/Até filtram pela **última alteração** da sessão (padrão: últimos 30 dias).
+- **Destino:** subpasta `ClaudeCode\` do cofre, com `origem: CLAUDECODE`. Anti-duplicata por `uuid`
+  (id da sessão) + `updated`, igual ao Cursor.
+- **Como usar:** ícone **Claude Code** no rail → "Importar conversas válidas" → escolher o período →
+  "Buscar conversas" → marcar → "Iniciar importação". O log mostra cada passo e pode ser copiado.
+
 ## O que falta
 
 - **ChatGPT, respostas por ferramenta:** imagem gerada e relatório de pesquisa aprofundada não são

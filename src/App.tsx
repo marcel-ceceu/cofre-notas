@@ -28,6 +28,7 @@ import {
   CLAUDE_WEB_TOOLBAR_TITLE,
 } from "./components/ClaudeWebPanel";
 import { ImportPanel, IMPORT_TOOLBAR_TITLE } from "./components/ImportPanel";
+import { ClaudeCodePanel } from "./components/ClaudeCodePanel";
 import { ConsolidatePanel } from "./components/ConsolidatePanel";
 import { useSidebarWidth } from "./lib/useSidebarWidth";
 
@@ -341,6 +342,10 @@ export default function App() {
           )}
 
           {railView === "import" && <ImportPanel onImported={handleImported} />}
+
+          {railView === "claude-code" && (
+            <ClaudeCodePanel onImported={handleImported} />
+          )}
 
           {railView === "claude-web" && (
             <ClaudeWebPanel onImported={handleImported} />

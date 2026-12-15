@@ -1,4 +1,5 @@
 mod chatgpt;
+mod claude_code;
 mod cursor;
 mod vault;
 
@@ -40,6 +41,7 @@ pub fn run() {
     .invoke_handler(tauri::generate_handler![
       vault::read_vault,
       cursor::scan_cursor_transcripts,
+      claude_code::scan_claude_code_sessions,
       chatgpt::abrir_chatgpt,
       chatgpt::salvar_conversa_chatgpt,
       chatgpt::listar_conversas_chatgpt

@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 import { SyncIcon, PilotoIcon } from "./icons";
 
-export type RailView = "notes" | "import" | "claude-web" | "consolidate";
+export type RailView =
+  | "notes"
+  | "import"
+  | "claude-code"
+  | "claude-web"
+  | "consolidate";
 
 type Item = {
   view: RailView;
@@ -50,6 +55,27 @@ const ITEMS: Item[] = [
         <path d="M10 2.75v9" />
         <path d="M6.75 8.5 10 11.75 13.25 8.5" />
         <path d="M3.5 13.25v2A1.75 1.75 0 0 0 5.25 17h9.5a1.75 1.75 0 0 0 1.75-1.75v-2" />
+      </svg>
+    ),
+  },
+  {
+    view: "claude-code",
+    label: "Claude Code",
+    hint: "Sessões locais do Claude Code → notas .md em ClaudeCode\\",
+    icon: (
+      <svg
+        viewBox="0 0 20 20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className="h-[18px] w-[18px]"
+        aria-hidden
+      >
+        <rect x="2.75" y="3.75" width="14.5" height="12.5" rx="1.75" />
+        <path d="M6 8l2.5 2L6 12" />
+        <path d="M10.5 12.25h3.5" />
       </svg>
     ),
   },

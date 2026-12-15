@@ -90,6 +90,8 @@ export function headerStatus(raw: string): HeaderStatus {
  * primeiro porque também usa "## 👤 You".
  * CHATGPT: turnos "## 🤖 ChatGPT" (exportador src-tauri/chatgpt_export.js) —
  * também antes do CLAUDEWEB pelo mesmo motivo.
+ * CLAUDECODE: turnos "## 🤖 Claude Code" (claudeCodeImport.ts) — antes do
+ * CLAUDEWEB, senão o "🤖 Claude" captura como CLAUDEWEB.
  * CLAUDEWEB: frontmatter estilo export + turnos "## 👤 You" / "## 🤖 Claude".
  * As demais retornam null até termos um exemplo real de cada uma.
  */
@@ -98,6 +100,7 @@ export function detectOrigem(raw: string): Origem | null {
   if (!fm) return null;
   if (/^##\s+🤖 Cursor\b/m.test(raw)) return "CURSOR";
   if (/^##\s+🤖 ChatGPT\b/m.test(raw)) return "CHATGPT";
+  if (/^##\s+🤖 Claude Code\b/m.test(raw)) return "CLAUDECODE";
   if (/^##\s+(?:👤 You|🤖 Claude)\b/m.test(raw)) return "CLAUDEWEB";
   return null;
 }
